@@ -1,8 +1,7 @@
 # Requirement and Specifications
 
 Team 5: 김남기, 방슬기찬, 한만형, 홍영서\
-생성일: 2021년 10월 16일 오전 12:09\
-최종 편집 일시: 2021년 10월 16일 오후 5:03
+Rev. 1.0 2021-10-16 - initial version
 
 # **Project Abstract**
 
