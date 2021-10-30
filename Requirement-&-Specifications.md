@@ -10,6 +10,10 @@ Team 5: 김남기, 방슬기찬, 한만형, 홍영서
 
 - Rev. 1.0 2021-10-16 - Initial Version
 - Rev. 1.1 2021-10-30 - Revised at the Sprint #2
+  * 'Review' and 'Like' feature are added
+  * Competitive Landscape section are revised to be seen more intuitively
+  * Details in User story are revised in the process of Design & Planning
+  
 
 ---
 
@@ -314,7 +318,7 @@ Heali AI :
 
 ### Acceptance test
 
-1. When the user enters to the "statistics" page, and then presses the "see graph" button. The page contains a button that can switch the period to "daily", "weekly" or "monthly". The page shows the graph that contains calorie the user consumed, and average informations of each ingredients.
+1. When the user enters to the "statistics" page, and then presses the "see graph" button. The page contains a button that can switch the period to "daily", "weekly" or "monthly". The page shows the graph that contains calorie the user consumed, and average information of each ingredients.
 2. When the user has no previous record, the page shows a message "there is no previous records".
 
 ### 16. Notify progress
