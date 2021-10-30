@@ -54,7 +54,7 @@
 
 ### Backend API
 | Model         | API                                   | GET                                                     | POST                                                      | PUT                                                     | DELETE                                                    | 
-| ------------- | ------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- | ------------------- |
+| ------------- | ------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- |
 | User          | /api/user/                            | Get user information list                               | X                                                         | X                                                       | X                                                         |                     |
 |               | /api/user/signup/                     | X                                                       | Create new user                                           | X                                                       | X                                                         |                     |
 |               | /api/user/signin/                     | X                                                       | Log in                                                    | X                                                       | X                                                         |                     |
@@ -221,29 +221,29 @@
 
 ### Axios Design
 
-| View                           | View to Model ( -> )             | Model to View ( <- ) | Model         | 댓글                                       |
-| ------------------------------ | -------------------------------- | -------------------- | ------------- | ---------------------------------------- |
-| Header                         | /api/user/:id/                   | User object          | User          |                                          |
-| LogIn Button                   | /api/user/signin/                | User object          | User          | Login에서 User object를 Model이 View로 반환하나요? |
-| Sign up                        | /api/user/signup/                | User Object          | User          |                                          |
-|                                | /api/user/:user_id/              | User Object          | User          | get / put / delete                       |
-|                                | /api/user/signup/                | User Object          | User          |                                          |
-| Menu Recommendation Page       | /api/record/user/:user_id/today/ | Record object        | Record        |                                          |
-| Past Meal Record Page          | /api/records/user/:user_id/      | Record objects       | Record        |                                          |
-| Previous Meal                  | /api/records/:record_id/         | Record object        | Record        |                                          |
-| Nutrition Analysis             | /api/record/user/:user_id/       | Record Objects       | Record        | - 유저의 모든 일별 섭취기록 불러오기                    |
-| Confirm Detection Page         | /api/record/                     | Record Object        | Record        |                                          |
-| Confirm Detection Page         | /api/record/:record_id/review/   | Review of the Record | Record        |                                          |
-| Previous Meal Page             | /api/record/:record_id/review/   | Review of the Record | Record        |                                          |
-| Main Page                      | /api/record/user/:user_id/       | Record Object        | Record        |                                          |
-| Setting                        | /api/menu/:name/                 | Menu Object          | Menu          | - 음식 이름으로, 해당 음식 존재하는지 찾기 위함             |
-| Menu Recommendation Page       | /api/menu/:menu_name/            | Menu Object          | Menu          |                                          |
-| Nutrition Info and Recipe Page | /api/menu/:menu_name/            | Menu Object          | Menu          |                                          |
-| Menu Recommendation Page       | /api/menu/                       | (all) Menu Object    | Menu          |                                          |
-|                                | /api/menu/                       | Menu Object          | Menu          |                                          |
-|                                | /api/nutrition/:user_id/         | Nutriture Object     | UserNutrition |                                          |
-| Confirm Detection Page         | /api/nutrition/:user_id/         |                      | UserNutrition |                                          |
-| Nutrition Info and Recipe page | /api/recipe/:menu_name/          | Recipe Object        | Recipe        |                                          |
+| View                           | View to Model ( -> )             | Model to View ( <- ) | Model         |                                      
+| ------------------------------ | -------------------------------- | -------------------- | ------------- |
+| Header                         | /api/user/:id/                   | User object          | User          |                                          
+| LogIn Button                   | /api/user/signin/                | User object          | User          |
+| Sign up                        | /api/user/signup/                | User Object          | User          |                                          
+|                                | /api/user/:user_id/              | User Object          | User          |
+|                                | /api/user/signup/                | User Object          | User          |                                          
+| Menu Recommendation Page       | /api/record/user/:user_id/today/ | Record object        | Record        |                                          
+| Past Meal Record Page          | /api/records/user/:user_id/      | Record objects       | Record        |                                          
+| Previous Meal                  | /api/records/:record_id/         | Record object        | Record        |                                          
+| Nutrition Analysis             | /api/record/user/:user_id/       | Record Objects       | Record        |
+| Confirm Detection Page         | /api/record/                     | Record Object        | Record        |                                          
+| Confirm Detection Page         | /api/record/:record_id/review/   | Review of the Record | Record        |                                          
+| Previous Meal Page             | /api/record/:record_id/review/   | Review of the Record | Record        |                                          
+| Main Page                      | /api/record/user/:user_id/       | Record Object        | Record        |                                          
+| Setting                        | /api/menu/:name/                 | Menu Object          | Menu          |
+| Menu Recommendation Page       | /api/menu/:menu_name/            | Menu Object          | Menu          |                                          
+| Nutrition Info and Recipe Page | /api/menu/:menu_name/            | Menu Object          | Menu          |                                          
+| Menu Recommendation Page       | /api/menu/                       | (all) Menu Object    | Menu          |                                          
+|                                | /api/menu/                       | Menu Object          | Menu          |                                          
+|                                | /api/nutrition/:user_id/         | Nutriture Object     | UserNutrition |                                          
+| Confirm Detection Page         | /api/nutrition/:user_id/         |                      | UserNutrition |                                          
+| Nutrition Info and Recipe page | /api/recipe/:menu_name/          | Recipe Object        | Recipe        |                                          
 
 # Implementation Plan
 
