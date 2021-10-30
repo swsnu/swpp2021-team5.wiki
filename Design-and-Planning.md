@@ -53,7 +53,7 @@
 ![Backend er diagram](https://user-images.githubusercontent.com/56293671/139526911-3e4c8b10-7627-4c4c-a693-d4b9427aa943.png)
 
 ### Backend API
-| Model         | API                                   | GET                                                     | POST                                                      | PUT                                                     | DELETE                                                    | 댓글(표에 댓글 못 달아서 임시로) |
+| Model         | API                                   | GET                                                     | POST                                                      | PUT                                                     | DELETE                                                    | 
 | ------------- | ------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- | ------------------- |
 | User          | /api/user/                            | Get user information list                               | X                                                         | X                                                       | X                                                         |                     |
 |               | /api/user/signup/                     | X                                                       | Create new user                                           | X                                                       | X                                                         |                     |
