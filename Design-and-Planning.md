@@ -30,17 +30,17 @@
 
 ### UI Requirements
 
-[https://viewer.diagrams.net/?border=0&tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Frontend_UML.drawio&open=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fswsnu%2Fswpp2021-team5%2Fmain%2Fdiagrams%2FFrontend_UML.drawio](https://viewer.diagrams.net/?border=0&tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Frontend_UML.drawio&open=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fswsnu%2Fswpp2021-team5%2Fmain%2Fdiagrams%2FFrontend_UML.drawio)
+![Frontend UML](https://user-images.githubusercontent.com/56293671/139518094-a2050a0b-0303-4100-aec0-a039d3657f3e.png)
 
 ### Frontend Components
 
 **Pages**
 
-[https://viewer.diagrams.net/?border=0&tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Page%20Diagram.drawio&open=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fswsnu%2Fswpp2021-team5%2Fmain%2Fdiagrams%2FPage%2520Diagram.drawio](https://viewer.diagrams.net/?border=0&tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Page%20Diagram.drawio&open=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fswsnu%2Fswpp2021-team5%2Fmain%2Fdiagrams%2FPage%2520Diagram.drawio)
+![Page diagram](https://user-images.githubusercontent.com/56293671/139518061-acec4a6a-7d4e-4ea6-bcf3-3eebb4ecf1dd.png)
 
 **Components**
 
-[https://viewer.diagrams.net/?border=0&tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Component%20Diagram.drawio&open=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fswsnu%2Fswpp2021-team5%2Fmain%2Fdiagrams%2FComponent%2520Diagram.drawio](https://viewer.diagrams.net/?border=0&tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Component%20Diagram.drawio&open=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fswsnu%2Fswpp2021-team5%2Fmain%2Fdiagrams%2FComponent%2520Diagram.drawio)
+![Components](https://user-images.githubusercontent.com/56293671/139518125-52a50afc-97eb-40d5-a35e-bb0e45600725.png)
 
 - StatsWeekly
     - should be given the user's nutrition/calorie info of the week from the <Nutrition Analysis> Container by props
