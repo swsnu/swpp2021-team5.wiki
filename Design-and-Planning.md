@@ -163,17 +163,19 @@
 - Show nutritional information and recipe for the meal with `:id`
 - If the user clicks `meal-recommendation-button`, it will be redirected to Meal Recommendation page (`/recommendation`)
 ### States of Reducer
-| Reducer | State            | Description                                                                                              |
-|---------|------------------|----------------------------------------------------------------------------------------------------------|
-| User    | user             | contains user information                                                                                |
-|         | currentUser      | selected user information                                                                                |
-| Records | userRecords      | contains all records of the user                                                                         |
-|         | selectedRecord   | selected record object                                                                                   |
-| Menu    | selectedMenu     | menu object which is selected                                                                            |
-|         | allMenus         | all menus informtaion                                                                                    |
-|         | recommendedMenus | recommended menus information                                                                            |
-| Recipe  | selectedRecipe   | selected menus recipe
-|MachineLearning|	detectedMenu|	menu object which is detected by machine learning API |
+| Reducer         | State            | Description                                           |
+| --------------- | ---------------- | ----------------------------------------------------- |
+| User            | user             | contains user information                             |
+|                 | currentUser      | selected user information                             |
+| UserNutrition   | userNutrition    | contains user's nutriture of the day                  |
+| Records         | userRecords      | contains all records of the user                      |
+|                 | selectedRecord   | selected record object                                |
+|                 | selectedReview   | selected review from the record                       |
+| Menu            | selectedMenu     | menu object which is selected                         |
+|                 | allMenus         | all menus informtaion                                 |
+|                 | recommendedMenus | recommended menus information                         |
+| Recipe          | selectedRecipe   | selected menu's recipe                                |
+| MachineLearning | detectedMenu     | menu object which is detected by machine learning API |
 
 ### Actions of Reducer
 | Reducer         | Action                                                                     | Function                                                                |
