@@ -7,7 +7,7 @@
 
 # System Architecture
 
-![User Architecture.png](https://user-images.githubusercontent.com/56293671/139517626-cc046a92-ff21-4b53-82b8-227b9d08a228.png)
+![User Architecture.png](https://user-images.githubusercontent.com/56293671/139526918-dd980b1e-db94-4a60-b9c8-9741d81e439c.png)
 
 - Frontend
     - React: Javascript Library
@@ -26,17 +26,17 @@
 
 ### UI Requirements
 
-![Frontend UML](https://user-images.githubusercontent.com/56293671/139518094-a2050a0b-0303-4100-aec0-a039d3657f3e.png)
+![Frontend UML](https://user-images.githubusercontent.com/56293671/139526917-af1df8d1-b7da-4f69-aaae-a19fcb3cdf7b.png)
 
 ### Frontend Components
 
 **Pages**
 
-![Page diagram](https://user-images.githubusercontent.com/56293671/139518061-acec4a6a-7d4e-4ea6-bcf3-3eebb4ecf1dd.png)
+![Page diagram](https://user-images.githubusercontent.com/56293671/139526916-326b81e3-fa9c-4f6c-a1ef-d45257260ea3.png)
 
 **Components**
 
-![Components](https://user-images.githubusercontent.com/56293671/139518125-52a50afc-97eb-40d5-a35e-bb0e45600725.png)
+![Components](https://user-images.githubusercontent.com/56293671/139526914-19e2dbe4-f732-43ab-a0c7-f01f090faead.png)
 
 - StatsWeekly
     - should be given the user's nutrition/calorie info of the week from the <Nutrition Analysis> Container by props
@@ -50,7 +50,7 @@
 
 ### Model ER-Diagram
 
-![Backend er diagram](https://user-images.githubusercontent.com/56293671/139517745-d807824e-efc0-4c94-8da1-932871e6a11d.png)
+![Backend er diagram](https://user-images.githubusercontent.com/56293671/139526911-3e4c8b10-7627-4c4c-a693-d4b9427aa943.png)
 
 [Backend API](https://www.notion.so/66d6164f22b54711a69339855fb59180)
 
