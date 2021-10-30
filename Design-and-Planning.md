@@ -52,7 +52,25 @@
 
 ![Backend er diagram](https://user-images.githubusercontent.com/56293671/139526911-3e4c8b10-7627-4c4c-a693-d4b9427aa943.png)
 
-[Backend API](https://www.notion.so/66d6164f22b54711a69339855fb59180)
+### Backend API
+| Model         | API                                   | GET                                                     | POST                                                      | PUT                                                     | DELETE                                                    | 댓글(표에 댓글 못 달아서 임시로) |
+| ------------- | ------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- | ------------------- |
+| User          | /api/user/                            | Get user information list                               | X                                                         | X                                                       | X                                                         |                     |
+|               | /api/user/signup/                     | X                                                       | Create new user                                           | X                                                       | X                                                         |                     |
+|               | /api/user/signin/                     | X                                                       | Log in                                                    | X                                                       | X                                                         |                     |
+|               | /api/user/signout/                    | Log out                                                 | X                                                         | X                                                       | X                                                         |                     |
+|               | /api/user/:user_id/                   | Get user information                                    | X                                                         | Edit user information                                   | Delete user's account                                     |                     |
+| UserNutrition | /api/nutrition/:user_id/              | Get user's nutrition information of the day             | X                                                         | Update(edit) user's nutrition information of the day    | X                                                         |                     |
+| Record        | /api/record/                          | Get all record                                          | Create new record                                         | X                                                       | X                                                         |                     |
+|               | /api/record/:record_id/               | Get record of :record_id                                | X                                                         | X                                                       | X                                                         |                     |
+|               | /api/record/user/:user_id/            | Get all records of user :user_id                        | X                                                         | X                                                       | X                                                         |                     |
+|               | /api/record/:record_id/review/        | Get review of the user :user_id with record :record_id  | Create review of the user :user_id with record :record_id | Edit review of the user :user_id with record :record_id | Delete review of the user :user_id with record :record_id |                     |
+|               | /api/record/user/:user_id/today/      | Get today's records of user with user_id                | X                                                         | X                                                       | X                                                         |                     |
+|               | /api/record/user/:user_id/last_week/  | Get last week's records of user with :user_id           | X                                                         | X                                                       | X                                                         |                     |
+|               | /api/record/user/:user_id/last_month/ | Get today's records of user with :user_id               | X                                                         | X                                                       | X                                                         |                     |
+| Recipe        | /api/recipe/:menu_name/               | Get recipe for the menu with :menu_name/                | X                                                         | X                                                       | X                                                         |                     |
+| Menu          | /api/menu/                            | Get all menus                                           | X                                                         | X                                                       | X                                                         |                     |
+|               | /api/menu/:menu_name/                 | Get menu corresponding with string parameter :menu_name | X                                                         | X                                                       | X                                                         |                     |
 
 ## Frontend Description
 
@@ -203,57 +221,64 @@
 
 ### Axios Design
 
-| View                           | View to Model ( -> )             | Model to View ( <- ) | Model  |
-|--------------------------------|----------------------------------|----------------------|--------|
-| Header                         | /api/user/:id/                   | User object          | User   |
-| LogIn Button                   | /api/user/signin/                | User object          | User   |
-| Sign up                        | /api/user/signup/                | User Object          | User   |
-|                                | /api/user/:user_id/              | User Object          | User   |
-|                                | /api/user/signup/                | User Object          | User   |
-| Menu Recommendation Page       | /api/record/user/:user_id/today/ | Record object        | Record |
-| Past Meal Record Page          | /api/records/user/:user_id/      | Record objects       | Record |
-| Previous Meal                  | /api/records/:record_id/         | Record object        | Record |
-| Nutrition Analysis             | /api/record/user/:user_id/       | Record Objects       | Record |
-| Confirm Detection Page         | /api/record/                     | Record Object        | Record |
-| Main Page                      | /api/record/user/:user_id/       | Record Object        | Record |
-| Setting                        | /api/menu/:name/                 | Menu Object          | Menu   |
-| Menu Recommendation Page       | /api/menu/:menu_name/            | Menu Object          | Menu   |
-| Nutrition Info and Recipe Page | /api/menu/:menu_name/            | Menu Object          | Menu   |
-| Menu Recommendation Page       | /api/menu/                       | (all) Menu Object    | Menu   |
-|                                | /api/menu/                       | Menu Object          | Menu   |
-| Nutrition Info and Recipe page | /api/recipe/:menu_name/          | Recipe Object        | Recipe |
-
+| View                           | View to Model ( -> )             | Model to View ( <- ) | Model         | 댓글                                       |
+| ------------------------------ | -------------------------------- | -------------------- | ------------- | ---------------------------------------- |
+| Header                         | /api/user/:id/                   | User object          | User          |                                          |
+| LogIn Button                   | /api/user/signin/                | User object          | User          | Login에서 User object를 Model이 View로 반환하나요? |
+| Sign up                        | /api/user/signup/                | User Object          | User          |                                          |
+|                                | /api/user/:user_id/              | User Object          | User          | get / put / delete                       |
+|                                | /api/user/signup/                | User Object          | User          |                                          |
+| Menu Recommendation Page       | /api/record/user/:user_id/today/ | Record object        | Record        |                                          |
+| Past Meal Record Page          | /api/records/user/:user_id/      | Record objects       | Record        |                                          |
+| Previous Meal                  | /api/records/:record_id/         | Record object        | Record        |                                          |
+| Nutrition Analysis             | /api/record/user/:user_id/       | Record Objects       | Record        | - 유저의 모든 일별 섭취기록 불러오기                    |
+| Confirm Detection Page         | /api/record/                     | Record Object        | Record        |                                          |
+| Confirm Detection Page         | /api/record/:record_id/review/   | Review of the Record | Record        |                                          |
+| Previous Meal Page             | /api/record/:record_id/review/   | Review of the Record | Record        |                                          |
+| Main Page                      | /api/record/user/:user_id/       | Record Object        | Record        |                                          |
+| Setting                        | /api/menu/:name/                 | Menu Object          | Menu          | - 음식 이름으로, 해당 음식 존재하는지 찾기 위함             |
+| Menu Recommendation Page       | /api/menu/:menu_name/            | Menu Object          | Menu          |                                          |
+| Nutrition Info and Recipe Page | /api/menu/:menu_name/            | Menu Object          | Menu          |                                          |
+| Menu Recommendation Page       | /api/menu/                       | (all) Menu Object    | Menu          |                                          |
+|                                | /api/menu/                       | Menu Object          | Menu          |                                          |
+|                                | /api/nutrition/:user_id/         | Nutriture Object     | UserNutrition |                                          |
+| Confirm Detection Page         | /api/nutrition/:user_id/         |                      | UserNutrition |                                          |
+| Nutrition Info and Recipe page | /api/recipe/:menu_name/          | Recipe Object        | Recipe        |                                          |
 
 # Implementation Plan
 
 ### Feature Task Implementation Plan
-| Page                        | Feature                                           | Task                                                                                   | Sprint | Person in chage |
-|-----------------------------|---------------------------------------------------|----------------------------------------------------------------------------------------|--------|-----------------|
-| Login                       | Login                                             | implement login feature                                                                | 3      | 남기              |
-|                             |                                                   | implement redirection                                                                  | 2      | 남기              |
-| Previous Meal               | Record Detail                                     | get nutritional informations                                                           | 4      | 남기              |
-|                             |                                                   | implement redirection                                                                  | 3      | 남기              |
-|                             |                                                   | show the image and date of the RecordDetail object                                     | 3      | 남기              |
-| Past Meal Record            | Records                                           | show record objects                                                                    | 3      | 남기              |
-|                             |                                                   | show single record                                                                     | 3      | 남기              |
-| Menu Recommendation         | <Meal/>                                           | show one single meal                                                                   | 3      | 영서              |
-|                             | <MealList/>                                       | show meal list, get menu recommendation according to the users nutriture               | 3      | 영서              |
-|                             |                                                   | update menu recommendation according to the users nutriture                            | 3      | 영서              |
-| Nutritional Info and Recipe | <Nutrition/>                                      | get nutritional information of the selected menu                                       | 3      | 영서              |
-|                             | <Recipe/>                                         | get recipe of the selected menu                                                        | 4      | 영서              |
-| Sign up                     | /signup                                           | Implement signing up                                                                   | 3      |                 |
-| Statistics                  | Pop-up notification                               | show pop-up notification which advise user on nutrition-balenced diet                  | 5      |                 |
-|                             | <StatsMonthly>                                    | draw graph about nutrition(calorie) intake for the month                               | 4      |                 |
-|                             | <StatsWeekly>                                     | draw graph about nutrition(calorie) intake for last week                               | 4      |                 |
-|                             | <StatsDaily>                                      | draw graph about nutrition/calorie intake for the day                                  | 3      |                 |
-| Setting                     | <div: current setting info>                       | represent the current setting info of the user                                         | 3      |                 |
-|                             | Editing current setting / Confirm current setting | Handle related input When changed or clicked(food-no-eat) / Confirm the edited setting | 3      |                 |
-| Main                        | <MealList/>, <PastNutritionInfo/>                 | Show recommended next meal and nutrition summary                                       |        |                 |
-|                             | Redirect to Food Record                           | redirect to Food Record                                                                |        |                 |
-| Food Record                 | Upload & View Food Image                          |                                                                                        |        |                 |
-|                             | Redirect to Confirm Detection                     |                                                                                        |        |                 |
-|                             | Detect the name of the menu using ML API          | connect ML API with our project                                                        | 5      | 남기영서            |
-
+| Page                        | Feature                                                              | Task                                                                                  | Sprint | Person in chage |
+| --------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------ | --------------- |
+| Login                       | Login                                                                | implement login feature                                                               | 3      | 남기              |
+|                             |                                                                      | implement redirection                                                                 | 2      | 남기              |
+| Previous Meal               | Record Detail                                                        | get nutritional informations                                                          | 4      | 남기              |
+|                             |                                                                      | implement redirection                                                                 | 3      | 남기              |
+|                             |                                                                      | show the image and date of the RecordDetail object                                    | 3      | 남기              |
+| Past Meal Record            | Records                                                              | show record objects                                                                   | 3      | 남기              |
+|                             |                                                                      | show single record                                                                    | 3      | 남기              |
+| Menu Recommendation         | <Meal/>                                                              | show one single meal                                                                  | 3      | 영서              |
+|                             | <MealList/>                                                          | show meal list, get menu recommendation according to the user's nutriture             | 3      | 영서              |
+|                             |                                                                      | update menu recommendation according to the user's nutriture                          | 3      | 영서              |
+| Nutritional Info and Recipe | <Nutrition/>                                                         | get nutritional information of the selected menu                                      | 3      | 영서              |
+|                             | <Recipe/>                                                            | get recipe of the selected menu                                                       | 4      | 영서              |
+| Sign up                     | /signup                                                              | Implement signing up                                                                  | 3      | 슬기찬             |
+| Statistics                  | Pop-up notification                                                  | show pop-up notification which advise user on nutrition-balenced diet                 | 5      | 슬기찬             |
+|                             | <StatsMonthly>                                                       | draw graph about nutrition(calorie) intake for the month                              | 4      | 슬기찬             |
+|                             | <StatsWeekly>                                                        | draw graph about nutrition(calorie) intake for last week                              | 4      | 슬기찬             |
+|                             | <StatsDaily>                                                         | draw graph about nutrition/calorie intake for the day                                 | 3      | 슬기찬             |
+| Setting                     | <div: current setting info>                                          | represent the current setting info of the user                                        | 3      | 슬기찬             |
+|                             | Editing current setting / Confirm current setting                    | Handle related input When changed or clicked(food-no-eat) /Confirm the edited setting | 3      | 슬기찬             |
+| Main                        | <MealList/>, <PastNutritionInfo/>                                    | Show recommended next meal and nutrition summary                                      | 4      | 만형              |
+|                             | Redirect to Food Record                                              | redirect to Food Record                                                               | 3      | 만형              |
+| Food Record                 | Upload & View Food Image                                             |                                                                                       | 4      | 만형              |
+|                             | Redirect to Confirm Detection                                        |                                                                                       | 3      | 만형              |
+| Confirm Detection           | Write a review for the meal                                          |                                                                                       | 4      | 영서              |
+|                             | Edit a review for the meal                                           |                                                                                       | 4      | 영서              |
+|                             | Delete a review for the meal                                         |                                                                                       | 4      | 영서              |
+|                             | Detect the name of the menu using ML API                             | connect ML API with our project                                                       | 5      | 남기, 영서          |
+|                             | Show the meal image, detected meal name, and nutritional information |                                                                                       | 4      | 만형              |
+|                             | Edit the meal name if the detection result is wrong                  |                                                                                       | 4      | 만형              |
 
 # Testing Plan
 
