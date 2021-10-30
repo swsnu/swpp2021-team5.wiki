@@ -220,6 +220,7 @@
 | Recipe          | getRecipe(menuName)                                                        | get recipe with the menu name                                           |
 | MachineLearning | detectMenu({menuImage})                                                    | detect the name of the menu with its image                              |
 
+## Backend
 
 ### Axios Design
 
