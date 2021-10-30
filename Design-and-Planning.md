@@ -1,8 +1,6 @@
-# Design & Planning
-
 # Kitchen Vesta
 
-## Document Revision History
+### Document Revision History
 
 - Rev. 1.0 2021-10-30 - Initial version
 
