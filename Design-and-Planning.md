@@ -179,18 +179,22 @@
 
 ### Actions of Reducer
 | Reducer         | Action                                                                     | Function                                                                |
-|-----------------|----------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| --------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | User            | login({username, password})                                                | change the User.currentUser to the selected user                        |
 |                 | signup({username, password})                                               | create a user with given information                                    |
 |                 | deleteUser(userID)                                                         | delete the user account                                                 |
 |                 | logout()                                                                   | change the User.currentUser to null                                     |
-|                 | getUserSetting(userID)                                                     | get the user's setting info                                             |
-|                 | updateUserSetting({userID, sex, age, height, weight, preferences[]})       | update the user's setting along with input                              |
-|                 | getUserNutritionInfo(userID)                                               | get User's nutrition info of all day                                    |
-|                 | logoutUser(userID)                                                         | logout the user and redirect him to login page                          |
+|                 | getUserProfile(userID)                                                     | get the user's setting info                                             |
+|                 | editUserSetting({userID, sex, age, height, weight, preferences[]})         | update the user's setting along with input                              |
+| UserNutrition   | updateNutrition({userID, calories, carbs, protein, fat})                   | update nutriture of the user with the given nutrition info              |
+|                 | getNutrition(userID)                                                       | get nutriture of the user with userID                                   |
 | Record          | createRecord({userID, menuID, date, image, calories, carbs, protein, fat}) | make new Record object                                                  |
 |                 | getRecord(recordID)                                                        | get a single Record object based on the given record id                 |
 |                 | getRecords(userID)                                                         | get all Records based on the given username                             |
+|                 | createReview({userID, recordID, reviewText})                               | make a new Review object                                                |
+|                 | editReview({userID, recordID, editText})                                   | edit the Review with                                                    |
+|                 | deleteReview({userID, recordID})                                           | delete the Review of the user with recordID                             |
+|                 | getReview({userID, recordID)                                               | get the Review of recordID made by user with userID                     |
 | Menu            | getSelectedMenu(menuName)                                                  | get the menu object with menuID                                         |
 |                 | getRecommendedMenus({userID, when, previousMeals[]})                       | get 5 recommended menus according to the meal time and user's nutriture |
 | Recipe          | getRecipe(menuName)                                                        | get recipe with the menu name                                           |
