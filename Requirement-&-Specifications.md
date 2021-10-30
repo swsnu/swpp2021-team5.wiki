@@ -257,9 +257,8 @@ Heali AI :
 
 ### Scenario
 
-1. The user presses the "skip" button on recommendation page.
-2. A pop-up shows up that requires user a picture of a meal he/she took instead of the recommendation. The user is redirected to Food Record page and can upload the picture of that meal.
-3. Given the menu, the recommendation of the user updated based on his/her diet, including the newly added meal.
+1. The user hits the "skip" button on the main page
+2. then the user should upload the photo for his alternate diet instead
 
 ### Exception
 
@@ -268,9 +267,8 @@ Heali AI :
 
 ### Acceptance test
 
-1. When the user pressed the "skip" button, a confirm-window shows up and asks the user whether he/she wants to skip the recommendation. If the user confirms, the user will be redirected to Food Record page and upload the picture of the meal he/she will eat.
-2. New recommendation based on new diet is calculated and suggested to the user.
-3. ~~When the user did not upload the appropriate photo, the pop-up shows again. If the user skipped the pop-up, just skip that meal then re-calculate the recommendation list. The user will be redirected to "main" page.~~
+1. When the user presses the "skip" button, a confirm-window shows up and asks the user whether he/she wants to skip the recommendation. If the user confirms, the user will be redirected to Food Record page and should upload the picture of the meal he/she eat instead.
+2. New recommendation based on changed diet is suggested to the user.
 
 ## Statistics
 
