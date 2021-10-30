@@ -164,7 +164,19 @@
 5. the user also can see any analysis of the past month by clicking related button 
 6. if the user clicks main page(/main) button, he/she is redirected to main page
 
-[States of Reducer](https://www.notion.so/c960885c81364cd6b9f0ea527747d67e)
+### States of Reducer
+| Reducer | State            | Description                                                                                              |
+|---------|------------------|----------------------------------------------------------------------------------------------------------|
+| User    | user             | contains user information                                                                                |
+|         | currentUser      | selected user information                                                                                |
+| Records | userRecords      | contains all records of the user                                                                         |
+|         | selectedRecord   | selected record object                                                                                   |
+| Menu    | selectedMenu     | menu object which is selected                                                                            |
+|         | allMenus         | all menus informtaion                                                                                    |
+|         | recommendedMenus | recommended menus information                                                                            |
+| Recipe  | selectedRecipe   | selected menus recipe
+|MachineLearning|	detectedMenu|	menu object which is detected by machine learning API |
+
 
 [Actions of Reducer](https://www.notion.so/d4260870bf0841da9ce0be1b968d1d56)
 
