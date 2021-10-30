@@ -22,10 +22,6 @@
 
 # Design Details
 
-## **Backend**
-
-### Model ER Diagram
-
 ## Frontend
 
 ### UI Requirements
