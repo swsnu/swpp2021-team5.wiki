@@ -54,7 +54,7 @@
 
 ### Model ER-Diagram
 
-[https://viewer.diagrams.net/?border=0&tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Backend%20ER%20Diagram.drawio&open=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fswsnu%2Fswpp2021-team5%2Fmain%2Fdiagrams%2FBackend%2520ER%2520Diagram.drawio](https://viewer.diagrams.net/?border=0&tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Backend%20ER%20Diagram.drawio&open=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fswsnu%2Fswpp2021-team5%2Fmain%2Fdiagrams%2FBackend%2520ER%2520Diagram.drawio)
+![Backend er diagram](https://user-images.githubusercontent.com/56293671/139517745-d807824e-efc0-4c94-8da1-932871e6a11d.png)
 
 [Backend API](https://www.notion.so/66d6164f22b54711a69339855fb59180)
 
