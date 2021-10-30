@@ -1,9 +1,19 @@
+
+# Kitchen Vesta
 # Requirement and Specifications
 
-Team 5: 김남기, 방슬기찬, 한만형, 홍영서\
-Rev. 1.0 2021-10-16 - initial version
+Team 5: 김남기, 방슬기찬, 한만형, 홍영서
 
-# **Project Abstract**
+## Revision History
+
+---
+
+- Rev. 1.0 2021-10-16 - Initial Version
+- Rev. 1.1 2021-10-30 - Revised at the Sprint #2
+
+---
+
+## **Project Abstract**
 
 ---
 
@@ -21,13 +31,13 @@ Rev. 1.0 2021-10-16 - initial version
 
 ---
 
-다이어트 카메라 AI :
+Diet Camera AI :
 
 - Allows the user to take a photo of their meal. Automatically recognizes the foods in the photo and lets the user know how many calories and nutrients are in the meal.
 - Helps the user keep track of their previous meals and eating habits by saving the users past meals and nutrients intake.
 - However, it only helps track what the user ate and doesn’t provide balanced diet plan recommendations.
 
-야지오 :
+YAZIO :
 
 - Allows the user to manually input their meal, the app then automatically calculates the amount of carbs, protein, and fat in the meal.
 - Shows the amount of calories taken, calories burned, and the amount of carbs, protein, and fat taken for the day on the main page.
@@ -64,11 +74,15 @@ Heali AI :
 **I can** log-in at the login page,
 **So that** I can access and use the service
 
-**Acceptance Test**
+### Exception
 
-- Given the user filled up ID and PW input
+- username or password is wrong
+
+### **Acceptance Test**
+
+- Given the user filled up username and password input
 - When the user hit log-in button
-- Then the service should accept and redirect the user to 'Main Page' or should see 'wrong ID&PW notification'
+- Then the service should accept and redirect the user to 'Main Page' or should see 'wrong username&password notification'
 
 ### 2. Sign up
 
@@ -76,13 +90,32 @@ Heali AI :
 
 **I can** sign up for the service
 
-**So that** i utilize lots of functions of the service
+**So that** I utilize lots of functions of the service
+
+### Exception
+
+- username the user want to use is already existing
 
 ### Acceptance Test
 
-1. Given customer filled up his/her new ID&PW
+1. Given customer filled up his/her new username&password
 2. When the customer hit 'confirm-sign up' button
 3. Then the customer should be able to see that he/she has been signed up
+
+### 3. Settings
+
+**As a** user
+
+**I can** set my information
+
+**So that** I can receive personalized menu recommendations 
+
+### Acceptance Test
+
+1. Given user has signed up
+2. When the user fills out "age", "gender", "height" and "weight"
+3. Then the user can see the default target calories per day, and can change it with his or her own preference
+4. Then the user can set menus so that the user will not be recommended with those menus  specified (read Settings in User Story for more detail)
 
 ## Record / Recommendation
 
@@ -112,7 +145,7 @@ Heali AI :
 
 1. Given the user entered the information of the food of meal photo he/she uploaded
 2. When the user confirms his/her input
-3. Then the user should be able to see and check if his/her meal information is matchef correctly
+3. Then the user should be able to see and check if his/her meal information is matched correctly
 
 ### 5. Check menu information
 
@@ -136,7 +169,7 @@ Heali AI :
 
 1. Given the user modified all the food information she/he want to correct by hand-entering
 2. When the user hit 'confirm' button
-3. Then the service should accecpt it with proper notification
+3. Then the service should accept it with proper notification
 
 ### 7. Nutrition analyze & Check nutrition information
 
@@ -150,11 +183,35 @@ Heali AI :
 2. When user request for the result of analysis
 3. Then the service should print the result
 
+### 8. Write review on record
+
+**As a** User,
+**I can** write a review on each meal record,
+**So that** I can see the reviews when I check my previous meal records.
+
+### Acceptance Test
+
+1. Given the user inputs a review when recording a meal
+2. When the user checks the record for that meal
+3. Then the review should show up under the record.
+
+### 9. Mark a record as liked
+
+**As a** User,
+**I can** mark any of my previous meal records as liked,
+**So that** I can view my liked records on a single page.
+
+### Acceptance Test
+
+1. Given the user presses the like button for a record
+2. When the user checks their list of liked records
+3. Then the newly liked record should be added to the list.
+
 ## Menu Recommendation
 
 ---
 
-### 8. See recommendation
+### 10. See recommendation
 
 **As a** User,
 **I can** see a recommendation of next meal at the 'Main Page' right after log-in ,
@@ -166,7 +223,7 @@ Heali AI :
 2. When the user enter the 'Main Page'
 3. Then the user should see the recommendation for his/her next meal
 
-### 9. Recommendation for whole day
+### 11. Recommendation for whole day
 
 **As a** User,
 **I can** see whole of recommendation for breakfast, lunch, and dinner of today at the 'Recommendation Page',
@@ -176,9 +233,9 @@ Heali AI :
 
 1. Given the user is logged-in
 2. When the user enter the 'Recommendation Page'
-3. Then the user should be able to see the wole of meal recommendation for the day
+3. Then the user should be able to see the whole of meal recommendation for the day
 
-### 10. Alternatives for recommendation
+### 12. Alternatives for recommendation
 
 **As a** User,
 **I can** see alternatives of the recommendations for breakfast, lunch and dinner,
@@ -190,7 +247,7 @@ Heali AI :
 2. When the hit 'other recommendation' button
 3. Then the user sholud see alternatives of the recommendations for her/his meal
 
-### 11. Skip the recommendation
+### 13. Skip the recommendation
 
 **As** a busy worker
 
@@ -201,7 +258,7 @@ Heali AI :
 ### Scenario
 
 1. The user presses the "skip" button on recommendation page.
-2. A pop-up shows up that requires user a picture of a meal he/she took instead of the recommendation. The user uploads / take the picture of that meal.
+2. A pop-up shows up that requires user a picture of a meal he/she took instead of the recommendation. The user is redirected to Food Record page and can upload the picture of that meal.
 3. Given the menu, the recommendation of the user updated based on his/her diet, including the newly added meal.
 
 ### Exception
@@ -211,24 +268,26 @@ Heali AI :
 
 ### Acceptance test
 
-1. When the user pressed the "skip" button, a pop-up shows up that requires the photo. If an appropriate picture was given, the user redirected to "main" page. New recommendation based on new diet is calculated and suggested to the user.
-2. When the user did not upload the appropriate photo, the pop-up shows again. If the user skipped the pop-up, just skip that meal then re-calculate the recommendation list. The user will be redirected to "main" page.
+1. When the user pressed the "skip" button, a confirm-window shows up and asks the user whether he/she wants to skip the recommendation. If the user confirms, the user will be redirected to Food Record page and upload the picture of the meal he/she will eat.
+2. New recommendation based on new diet is calculated and suggested to the user.
+3. ~~When the user did not upload the appropriate photo, the pop-up shows again. If the user skipped the pop-up, just skip that meal then re-calculate the recommendation list. The user will be redirected to "main" page.~~
 
 ## Statistics
 
 ---
 
-### 12. See today's statistics
+### 14. See today's statistics
 
 **As** a user on diet
 
-**I can** see how much calories I took today
+**I can** see how much calories/nutrient I took today
 
 **So that** I can see today's progress
 
 ### Scenario
 
 1. The user enters to the "statistics" page.
+2. then clicks 'Daily' button(or as default)
 
 ### Exception
 
@@ -239,7 +298,7 @@ Heali AI :
 1. When the user enters to the "statistics" page, the page shows the calorie goal and nutrients I took today.
 2. When the user has no previous record, the page shows a message "there is no previous records".
 
-### 13. Show weekly / monthly statistics
+### 15. Show weekly / monthly statistics
 
 **As** a user on diet
 
@@ -249,7 +308,7 @@ Heali AI :
 
 ### Scenario
 
-1. The user enters to the "statistics" page, then presses the "see graph" button.
+1. The user enters to the "statistics" page, then clicks 'Weekly' or 'Monthly' button
 
 ### Exception
 
@@ -260,7 +319,7 @@ Heali AI :
 1. When the user enters to the "statistics" page, and then presses the "see graph" button. The page contains a button that can switch the period to "daily", "weekly" or "monthly". The page shows the graph that contains calorie the user consumed, and average informations of each ingredients.
 2. When the user has no previous record, the page shows a message "there is no previous records".
 
-### 14. Notify progress
+### 16. Notify progress
 
 **As** a user on diet
 
@@ -282,7 +341,7 @@ Heali AI :
 1. When the user enters to the "statistics" page, the page shows a pop-up that contains a message "Keep on track!" if the user is taking appropriate amount of nutrients, else "Attention on: {nutrient}" if some nutrient is low of high based on the diet.
 2. When the user has no previous record, the page does not send a message.
 
-### 15. See progress
+### 17. See progress
 
 **As** a user on diet
 
@@ -310,7 +369,7 @@ Heali AI :
 
 ---
 
-### 13. Change recommendation settings
+### 18. Change recommendation settings
 
 **As a** user
 
@@ -320,13 +379,16 @@ Heali AI :
 
 ### Scenario
 
-1. The user enters to the "settings" page. Then change the "age" and "gender" value.
+1. The user enters to the "settings" page. Then change the "age",  "gender", "height" and "weight" value.
 2. Then modify the "calories per day" value, if the user want to change the default value calculated based on the user's information.
-3. If the user has some ingredients or menu that the user cannot take, enter them to "exceptions".
+3. If the user has some menu that the user cannot take, enter them to "exceptions".
 
 ### Exception
 
-1. The "age" or "gender" or "calories per day" or entered values of "exceptions" are not appropriate, i.e. given zero or negative value for age, etc.
+1. The "age" or "gender" or "calories per day" or entered values of "exceptions" are not appropriate
+    1. Age: 5 or below
+    2. Calories per day: 0 or below
+2. Database does not have the menu name which the user want to set as "expceptions"
 
 ### Acceptance test
 
@@ -346,7 +408,7 @@ Heali AI :
 - If you are already a user, you can login with your ID and password
 - If you are not a user yet, you need to sign up for Kitchen Vesta
 
-## First page after login: Food Record / Menu Recommendation
+## Main Page
 
 ---
 
