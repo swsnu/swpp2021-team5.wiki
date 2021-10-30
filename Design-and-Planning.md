@@ -37,14 +37,16 @@
 **Components**
 
 ![Components](https://user-images.githubusercontent.com/56293671/139526914-19e2dbe4-f732-43ab-a0c7-f01f090faead.png)
-
+- Header
+    - Included in all pages
+    - If the user clicks `main-page-button`, the user will be redirected to `Main Page (/main)`
+    - If the user clicks `logout-button`, the user will be redirected to `Login Page (/login)`
 - StatsWeekly
     - should be given the user's nutrition/calorie info of the week from the <Nutrition Analysis> Container by props
 - StatsMonthly
-    - it shows visual statistics by sub-component(?) <SpecificMonth> so that the user can select the month of the past to check out
-    - !? : 한달치 영양정보를 props로 받을지, 컴포넌트가 직접 DB에 접근할지 결정해야 함.
+    - it shows visual statistics by sub-component <SpecificMonth/> so that the user can select the month of the past to check out
 - SpecificMonth
-    - it should be given the nutrition/calorie records of the selected month from <StatsMonthly> by props
+    - it should be given the nutrition/calorie records of the selected month from <StatsMonthly/> by props
 
 ## Backend
 
