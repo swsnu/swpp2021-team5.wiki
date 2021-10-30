@@ -218,7 +218,34 @@
 
 # Implementation Plan
 
-[Feature task implementation plan](https://www.notion.so/7ce1f6154387495e857ebaf5de973620)
+### Feature Task Implementation Plan
+| Page                        | Feature                                           | Task                                                                                   | Sprint | Person in chage |
+|-----------------------------|---------------------------------------------------|----------------------------------------------------------------------------------------|--------|-----------------|
+| Login                       | Login                                             | implement login feature                                                                | 3      | 남기              |
+|                             |                                                   | implement redirection                                                                  | 2      | 남기              |
+| Previous Meal               | Record Detail                                     | get nutritional informations                                                           | 4      | 남기              |
+|                             |                                                   | implement redirection                                                                  | 3      | 남기              |
+|                             |                                                   | show the image and date of the RecordDetail object                                     | 3      | 남기              |
+| Past Meal Record            | Records                                           | show record objects                                                                    | 3      | 남기              |
+|                             |                                                   | show single record                                                                     | 3      | 남기              |
+| Menu Recommendation         | <Meal/>                                           | show one single meal                                                                   | 3      | 영서              |
+|                             | <MealList/>                                       | show meal list, get menu recommendation according to the users nutriture               | 3      | 영서              |
+|                             |                                                   | update menu recommendation according to the users nutriture                            | 3      | 영서              |
+| Nutritional Info and Recipe | <Nutrition/>                                      | get nutritional information of the selected menu                                       | 3      | 영서              |
+|                             | <Recipe/>                                         | get recipe of the selected menu                                                        | 4      | 영서              |
+| Sign up                     | /signup                                           | Implement signing up                                                                   | 3      |                 |
+| Statistics                  | Pop-up notification                               | show pop-up notification which advise user on nutrition-balenced diet                  | 5      |                 |
+|                             | <StatsMonthly>                                    | draw graph about nutrition(calorie) intake for the month                               | 4      |                 |
+|                             | <StatsWeekly>                                     | draw graph about nutrition(calorie) intake for last week                               | 4      |                 |
+|                             | <StatsDaily>                                      | draw graph about nutrition/calorie intake for the day                                  | 3      |                 |
+| Setting                     | <div: current setting info>                       | represent the current setting info of the user                                         | 3      |                 |
+|                             | Editing current setting / Confirm current setting | Handle related input When changed or clicked(food-no-eat) / Confirm the edited setting | 3      |                 |
+| Main                        | <MealList/>, <PastNutritionInfo/>                 | Show recommended next meal and nutrition summary                                       |        |                 |
+|                             | Redirect to Food Record                           | redirect to Food Record                                                                |        |                 |
+| Food Record                 | Upload & View Food Image                          |                                                                                        |        |                 |
+|                             | Redirect to Confirm Detection                     |                                                                                        |        |                 |
+|                             | Detect the name of the menu using ML API          | connect ML API with our project                                                        | 5      | 남기영서            |
+
 
 # Testing Plan
 
