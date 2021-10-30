@@ -1,18 +1,8 @@
 # Design & Planning
 
-담당: 익명, Khan James, 익명, 익명
-분류: Design&Planning
-생성일: 2021년 10월 22일 오후 3:33
-완료됨: No
-최종 편집 일시: 2021년 10월 30일 오전 11:31
-
 # Kitchen Vesta
 
----
-
-# Document Revision History
-
----
+## Document Revision History
 
 - Rev. 1.0 2021-10-30 - Initial version
 
@@ -20,7 +10,7 @@
 
 # System Architecture
 
-![User Architecture.png](Design%20&%20Planning%20eed45399524a41a382b211fda45ce4f9/User_Architecture.png)
+![User Architecture.png](https://user-images.githubusercontent.com/56293671/139517626-cc046a92-ff21-4b53-82b8-227b9d08a228.png)
 
 - Frontend
     - React: Javascript Library
@@ -39,11 +29,7 @@
 
 ### Model ER Diagram
 
----
-
 ## Frontend
-
----
 
 ### UI Requirements
 
@@ -68,8 +54,6 @@
     - it should be given the nutrition/calorie records of the selected month from <StatsMonthly> by props
 
 ## Backend
-
----
 
 ### Model ER-Diagram
 
@@ -189,7 +173,26 @@
 
 ### Axios Design
 
-[Axios Design](https://www.notion.so/f2cf99b376ff476fae23f7a3a6d6fd63)
+| View                           | View to Model ( -> )             | Model to View ( <- ) | Model  |
+|--------------------------------|----------------------------------|----------------------|--------|
+| Header                         | /api/user/:id/                   | User object          | User   |
+| LogIn Button                   | /api/user/signin/                | User object          | User   |
+| Sign up                        | /api/user/signup/                | User Object          | User   |
+|                                | /api/user/:user_id/              | User Object          | User   |
+|                                | /api/user/signup/                | User Object          | User   |
+| Menu Recommendation Page       | /api/record/user/:user_id/today/ | Record object        | Record |
+| Past Meal Record Page          | /api/records/user/:user_id/      | Record objects       | Record |
+| Previous Meal                  | /api/records/:record_id/         | Record object        | Record |
+| Nutrition Analysis             | /api/record/user/:user_id/       | Record Objects       | Record |
+| Confirm Detection Page         | /api/record/                     | Record Object        | Record |
+| Main Page                      | /api/record/user/:user_id/       | Record Object        | Record |
+| Setting                        | /api/menu/:name/                 | Menu Object          | Menu   |
+| Menu Recommendation Page       | /api/menu/:menu_name/            | Menu Object          | Menu   |
+| Nutrition Info and Recipe Page | /api/menu/:menu_name/            | Menu Object          | Menu   |
+| Menu Recommendation Page       | /api/menu/                       | (all) Menu Object    | Menu   |
+|                                | /api/menu/                       | Menu Object          | Menu   |
+| Nutrition Info and Recipe page | /api/recipe/:menu_name/          | Recipe Object        | Recipe |
+
 
 # Implementation Plan
 
@@ -226,23 +229,3 @@ For Integration testing, we will use the following framework.
     c. what we saw in the hw2
     
 - method that checks if the DB have certain item(record) requested : [https://docs.djangoproject.com/en/3.2/ref/models/querysets/#when-querysets-are-evaluated](https://docs.djangoproject.com/en/3.2/ref/models/querysets/#when-querysets-are-evaluated)
-
-| View                           | View to Model ( -> )             | Model to View ( <- ) | Model  |
-|--------------------------------|----------------------------------|----------------------|--------|
-| Header                         | /api/user/:id/                   | User object          | User   |
-| LogIn Button                   | /api/user/signin/                | User object          | User   |
-| Sign up                        | /api/user/signup/                | User Object          | User   |
-|                                | /api/user/:user_id/              | User Object          | User   |
-|                                | /api/user/signup/                | User Object          | User   |
-| Menu Recommendation Page       | /api/record/user/:user_id/today/ | Record object        | Record |
-| Past Meal Record Page          | /api/records/user/:user_id/      | Record objects       | Record |
-| Previous Meal                  | /api/records/:record_id/         | Record object        | Record |
-| Nutrition Analysis             | /api/record/user/:user_id/       | Record Objects       | Record |
-| Confirm Detection Page         | /api/record/                     | Record Object        | Record |
-| Main Page                      | /api/record/user/:user_id/       | Record Object        | Record |
-| Setting                        | /api/menu/:name/                 | Menu Object          | Menu   |
-| Menu Recommendation Page       | /api/menu/:menu_name/            | Menu Object          | Menu   |
-| Nutrition Info and Recipe Page | /api/menu/:menu_name/            | Menu Object          | Menu   |
-| Menu Recommendation Page       | /api/menu/                       | (all) Menu Object    | Menu   |
-|                                | /api/menu/                       | Menu Object          | Menu   |
-| Nutrition Info and Recipe page | /api/recipe/:menu_name/          | Recipe Object        | Recipe |
