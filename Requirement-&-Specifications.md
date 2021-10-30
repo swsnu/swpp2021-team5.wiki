@@ -33,7 +33,7 @@ Team 5: 김남기, 방슬기찬, 한만형, 홍영서
 
 ## **Competitive Landscape**
 
----
+![Competitive Landscape Table](https://github.com/swsnu/swpp2021-team5/blob/5213a38124d52b1d6771d778eb1af83582f0f70e/diagrams/Competitive%20Landscape%20Table.png)
 
 Diet Camera AI :
 
