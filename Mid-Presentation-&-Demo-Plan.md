@@ -20,15 +20,15 @@
 - Menu Recommendation page : meal recommendation of today 
 
 ### 2-2. Demo Scenario
--> Main page : Welcome message / next meal recommendation 
--> Menu Recommendation page : meal recommendation of today 
--> Food Record page : uploading photo of meal 
--> Confirm Detection page : confirm the result of detection 
--> Past Meal Record page : see list of past meal 
--> Previous Meal page : see specific record of past meal 
--> Statistics page : see today's nutrient statistics
--> Setting page(by button in header) : editing user setting 
--> Main page
+- Main page : Welcome message / next meal recommendation 
+- Menu Recommendation page : meal recommendation of today 
+- Food Record page : uploading photo of meal 
+- Confirm Detection page : confirm the result of detection 
+- Past Meal Record page : see list of past meal 
+- Previous Meal page : see specific record of past meal 
+- Statistics page : see today's nutrient statistics
+- Setting page(by button in header) : editing user setting 
+- Main page
 
 
 ## 3. Things to be done (2min)
