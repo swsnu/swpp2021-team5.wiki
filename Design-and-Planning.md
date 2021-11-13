@@ -11,7 +11,6 @@
     - Reflect revised Backend API
     - Reflect revised Component, Page diagram
 
----
 
 # System Architecture
 
