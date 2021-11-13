@@ -1,6 +1,5 @@
 # Kitchen Vesta
 
----
 
 # Document Revision History
 
