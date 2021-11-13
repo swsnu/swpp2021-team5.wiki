@@ -207,17 +207,113 @@
 - Show nutritional information and recipe for the meal with `:menu_name`
 - If the user clicks `meal-recommendation-button`, it will be redirected to Meal Recommendation page (`/recommendation`)
 
-[States of Reducer](Design%20&%20Planning%20%5B1%201%5D%202cd5e1ef78e84934b3cf0263fff731b2/States%20of%20Reducer%20244622b36b594c968c255b9ce5a06a99.csv)
+### States of Reducer
+|Reducer                 |State                                |Description                                            |
+|------------------------|-------------------------------------|-------------------------------------------------------|
+|User                    |user                                 |contains user information                              |
+|"                       |currentUser                          |selected user information                              |
+|UserNutrition           |userNutrition                        |contains user's nutriture of the day                   |
+|""                      |userRecords                          |contains all records of the user                       |
+|"                       |selectedRecord                       |selected record object                                 |
+|"                       |selectedReview                       |selected review from the record                        |
+|Menu                    |selectedMenu                         |menu object which is selected                          |
+|"                       |allMenus                             |all menus informtaion                                  |
+|"                       |recommendedMenus                     |recommended menus information                          |
+|Recipe                  |selectedRecipe                       |selected menu's recipe                                 |
+|MachineLearning         |detectedMenu                         |menu object which is detected by machine learning API  |
 
-[Actions of Reducer](Design%20&%20Planning%20%5B1%201%5D%202cd5e1ef78e84934b3cf0263fff731b2/Actions%20of%20Reducer%202dea799c02ed4d7ebe501240ad595e4e.csv)
 
-[Axios Design](Design%20&%20Planning%20%5B1%201%5D%202cd5e1ef78e84934b3cf0263fff731b2/Axios%20Design%20a406cc7f9aa14b2cbb224833e66be02a.csv)
+### Actions of Reducer
+|Reducer                 |Action                               |Function                                               |
+|------------------------|-------------------------------------|-------------------------------------------------------|
+|User                    |login({username, password})          |change the User.currentUser to the selected user       |
+|"                       |signup({username, password})         |create a user with given information                   |
+|"                       |deleteUser(userID)                   |delete the user account                                |
+|"                       |logout()                             |change the User.currentUser to null                    |
+|"                       |getUserProfile(userID)               |get the user's setting info                            |
+|"                       |editUserSetting({userID, sex, age, height, weight, preferences[]})|update the user's setting along with input             |
+|UserNutrition           |updateNutrition({userID, calories, carbs, protein, fat})|update nutriture of the user with the given nutrition info|
+|"                       |getNutrition(userID)                 |get nutriture of the user with userID                  |
+|Record                  |createRecord({userID, menuID, date, image, calories, carbs, protein, fat})|make new Record object                                 |
+|"                       |getRecord(recordID)                  |get a single Record object based on the given record id|
+|"                       |getRecords(userID)                   |get all Records based on the given username            |
+|"                       |createReview({userID, recordID, reviewText})|make a new Review object                               |
+|"                       |editReview({userID, recordID, editText})|edit the Review with                                   |
+|"                       |deleteReview({userID, recordID})     |delete the Review of the user with recordID            |
+|"                       |getReview({userID, recordID)         |get the Review of recordID made by user with userID    |
+|Menu                    |getSelectedMenu(menuName)            |get the menu object with menuID                        |
+|"                       |getRecommendedMenus({userID, when, previousMeals[]})|get 5 recommended menus according to the meal time and user's nutriture|
+|Recipe                  |getRecipe(menuName)                  |get recipe with the menu name                          |
+|MachineLearning         |detectMenu({menuImage})              |detect the name of the menu with its image             |
+
+
+### Axios Design
+|View                    |View to Model ( -> )                 |Model to View ( <- )                                   |Model        |
+|------------------------|-------------------------------------|-------------------------------------------------------|-------------|
+|Header                  |/api/user/:id/                       |User object                                            |User         |
+|LogIn Button            |/api/user/signin/                    |User object                                            |User         |
+|Sign up                 |/api/user/signup/                    |User Object                                            |User         |
+|"                       |/api/user/:user_id/                  |User Object                                            |User         |
+|"                       |/api/user/signup/                    |User Object                                            |User         |
+|Menu Recommendation Page|/api/record/user/:user_id/today/     |Record object                                          |Record       |
+|Past Meal Record Page   |/api/records/user/:user_id/          |Record objects                                         |Record       |
+|Previous Meal           |/api/records/:record_id/             |Record object                                          |Record       |
+|Nutrition Analysis      |/api/record/user/:user_id/           |Record Objects                                         |Record       |
+|Confirm Detection Page  |/api/record/                         |Record Object                                          |Record       |
+|Confirm Detection Page  |/api/record/:record_id/review/       |Review of the Record                                   |Record       |
+|Previous Meal Page      |/api/record/:record_id/review/       |Review of the Record                                   |Record       |
+|Main Page               |/api/record/user/:user_id/           |Record Object                                          |Record       |
+|Setting                 |/api/menu/:menu_name/                |Menu Object                                            |Menu         |
+|Menu Recommendation Page|/api/menu/:menu_name/                |Menu Object                                            |Menu         |
+|Nutrition Info and Recipe Page|/api/menu/:menu_name/                |Menu Object                                            |Menu         |
+|Menu Recommendation Page|/api/menu/                           |(all) Menu Object                                      |Menu         |
+|"                       |/api/menu/recommend/                 |Menu Object                                            |Menu         |
+|"                       |/api/nutrition/:user_id/             |Nutriture Object                                       |UserNutrition|
+|Confirm Detection Page  |/api/nutrition/:user_id/             |                                                       |UserNutrition|
+|Nutrition Info and Recipe page|/api/recipe/:menu_name/              |Recipe Object                                          |Recipe       |
+
 
 # Implementation Plan
 
 ---
 
-[Feature task implementation plan](Design%20&%20Planning%20%5B1%201%5D%202cd5e1ef78e84934b3cf0263fff731b2/Feature%20task%20implementation%20plan%2025a90819e35a49da83fb273011d35828.csv)
+### Feature task implementation plan
+|Page                    |Feature                              |Task                                                   |Sprint       |Person in chage|
+|------------------------|-------------------------------------|-------------------------------------------------------|-------------|---------------|
+|Login                   |Login                                |implement login feature                                |3            |남기             |
+|"                       |                                     |implement redirection                                  |2            |남기             |
+|Previous Meal           |Record Detail                        |get nutritional informations                           |4            |남기             |
+|"                       |                                     |implement redirection                                  |3            |남기             |
+|"                       |                                     |show the image and date of the RecordDetail object     |3            |남기             |
+|Past Meal Record        |Records                              |show record objects                                    |3            |남기             |
+|"                       |                                     |show single record                                     |3            |남기             |
+|Menu Recommendation     |<Meal/>                              |show one single meal                                   |3            |영서             |
+|"                       |<MealList/>                          |show meal list, get menu recommendation according to the user's nutriture|3            |영서             |
+|"                       |                                     |update menu recommendation according to the user's nutriture|3            |영서             |
+|Nutritional Info and Recipe|<Nutrition/>                         |get nutritional information of the selected menu       |3            |영서             |
+|"                       |<Recipe/>                            |get recipe of the selected menu                        |4            |영서             |
+|Sign up                 |/signup                              |Implement signing up                                   |4            |슬기찬            |
+|Statistics              |Pop-up notification                  |show pop-up notification which advise user on nutrition-balenced diet|5            |슬기찬            |
+|"                       |<StatsMonthly>                       |draw graph about nutrition(calorie) intake for the month|5            |슬기찬            |
+|"                       |<StatsWeekly>                        |draw graph about nutrition(calorie) intake for last week|4            |슬기찬            |
+|"                       |<StatsDaily>                         |draw graph about nutrition/calorie intake for the day  |3            |슬기찬            |
+|Setting                 |<div: current setting info>          |represent the current setting info of the user         |3            |슬기찬            |
+|"                       |Check and Edit user setting          |except for food-preference                             |3            |슬기찬            |
+|                        |                                     |including food-preference                              |4            |               |
+|                        |Show recommeding calorie&nutrient intake|                                                       |4            |               |
+|                        |Customizing user's own daily target calorie&nutrient intake|                                                       |4            |               |
+|Main                    |<MealList/>, <PastNutritionInfo/>    |Show recommended next meal and nutrition summary       |4            |만형             |
+|"                       |Redirect to Food Record              |redirect to Food Record                                |3            |만형             |
+|Food Record             |Upload & View Food Image             |                                                       |4            |만형             |
+|"                       |Redirect to Confirm Detection        |                                                       |3            |만형             |
+|Confirm Detection       |Write a review for the meal          |                                                       |4            |영서             |
+|"                       |Edit a review for the meal           |                                                       |4            |영서             |
+|"                       |Delete a review for the meal         |                                                       |4            |영서             |
+|"                       |Detect the name of the menu using ML API|connect ML API with our project                        |5            |남기, 영서         |
+|"                       |Show the meal image, detected meal name, and nutritional information|                                                       |4            |만형             |
+|"                       |Edit the meal name if the detection result is wrong|                                                       |4            |만형             |
+|                        |Customizing user's own daily target calorie&nutrient intake|including food-preference                              |4            |               |
+
 
 # Testing Plan
 
