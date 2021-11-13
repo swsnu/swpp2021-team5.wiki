@@ -4,7 +4,6 @@
 
 # Document Revision History
 
----
 
 - Rev. 1.0 2021-10-30 - Initial version
 - Rev. 1.1 2021-11-13 - Revised at the Sprint #3
@@ -42,7 +41,6 @@
 
 ## Frontend
 
----
 
 ### UI Requirements
 
@@ -275,7 +273,6 @@
 
 # Implementation Plan
 
----
 
 ### Feature task implementation plan
 |Page                    |Feature                              |Task                                                   |Sprint       |Person in chage|
@@ -317,7 +314,6 @@
 
 # Testing Plan
 
----
 
 Every components, classes, and functions would be tested using the following frameworks. Unit Testing and Functional Testing will also be conducted. 
 
@@ -332,7 +328,6 @@ For Integration testing, we will use the following framework.
 
 # Reference
 
----
 
 - proper amount of calorie intake per day based on age/sex/height/weight : [https://u-health.dobong.go.kr/hcal/metabolism.asp](https://u-health.dobong.go.kr/hcal/metabolism.asp)
 - tools drawing graph using React
