@@ -1,21 +1,39 @@
 # Kitchen Vesta
 
-### Document Revision History
+---
+
+# Document Revision History
+
+---
 
 - Rev. 1.0 2021-10-30 - Initial version
+- Rev. 1.1 2021-11-13 - Revised at the Sprint #3
+    - Add more intuitive explanation about System Architecture
+    - Reflect revised DataBase design
+    - Reflect revised Backend API
+    - Reflect revised Component, Page diagram
 
+---
 
 # System Architecture
 
-![User Architecture.png](https://user-images.githubusercontent.com/56293671/139526918-dd980b1e-db94-4a60-b9c8-9741d81e439c.png)
+![System_Architecture.drawio.png](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/077e1efb-8203-42d5-82b4-3b82d95b6ebd/System_Architecture.drawio.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20211113%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20211113T051427Z&X-Amz-Expires=86400&X-Amz-Signature=5460f690c6c2ced2a40e94d7fed369d89a69452c4eea8516c448d41fa3adfe0b&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22System_Architecture.drawio.png%22)
 
-- Frontend
-    - React: Javascript Library
-    - Redux: Javascript Library
-    - Material-UI: React UI Library
-- Backend
+- Model
+    - Backend
     - Django: Python Framework
     - MySQL: Database management system based one SQL
+    - Python
+- View
+    - Axios request from Frontend to Backend
+    - Restful API in Django
+- Controller
+    - Frontend
+    - React: Javascript Library
+    - Redux: Javascript Library
+    - Semantic-UI: React UI Library
+    - Styled Compnents
+    - Css
 - User sends Http request through Frontend → Frontend sends Json request to Backend → Django communicates with Database and do the requested job → Django sends Json response to Frontend → User receives Http response from Frontend
 
 ---
@@ -24,19 +42,20 @@
 
 ## Frontend
 
+---
+
 ### UI Requirements
 
-![Frontend UML](https://user-images.githubusercontent.com/56293671/139526917-af1df8d1-b7da-4f69-aaae-a19fcb3cdf7b.png)
+![Frontend_UML.drawio (1).png](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/6e737898-8e6d-4e45-9d52-4aced23c96e1/Frontend_UML.drawio_%281%29.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20211113%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20211113T051440Z&X-Amz-Expires=86400&X-Amz-Signature=0cb2d9430f39254cbb29e5f46557a1c3a13ca5193d6bdcf8ef110c31bf8f3dd6&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Frontend_UML.drawio%2520%281%29.png%22)
 
-### Frontend Components
+### **Pages**
 
-**Pages**
+![Page Diagram.drawio.png](https://user-images.githubusercontent.com/62380397/141606630-b6df9037-b0b3-443b-ab36-4100f455145a.png)
 
-![Page diagram](https://user-images.githubusercontent.com/56293671/139526916-326b81e3-fa9c-4f6c-a1ef-d45257260ea3.png)
+### **Components**
 
-**Components**
+![Component Diagram.drawio.png](https://user-images.githubusercontent.com/62380397/141606632-ad0e076d-0128-4a96-93c2-a43df7b35675.png)
 
-![Components](https://user-images.githubusercontent.com/56293671/139526914-19e2dbe4-f732-43ab-a0c7-f01f090faead.png)
 - Header
     - Included in all pages
     - If the user clicks `main-page-button`, the user will be redirected to `Main Page (/main)`
@@ -44,39 +63,26 @@
 - StatsWeekly
     - should be given the user's nutrition/calorie info of the week from the <Nutrition Analysis> Container by props
 - StatsMonthly
-    - it shows visual statistics by sub-component <SpecificMonth/> so that the user can select the month of the past to check out
+    - it shows visual statistics by sub-component <SpecificMonth> so that the user can select the month of the past to check out
 - SpecificMonth
-    - it should be given the nutrition/calorie records of the selected month from <StatsMonthly/> by props
+    - it should be given the nutrition/calorie records of the selected month from <StatsMonthly> by props
 
 ## Backend
 
+---
+
 ### Model ER-Diagram
 
-![Backend er diagram](https://user-images.githubusercontent.com/56293671/139526911-3e4c8b10-7627-4c4c-a693-d4b9427aa943.png)
+![Backend ER Diagram.drawio.png](https://user-images.githubusercontent.com/62380397/141606633-0d161faf-68c5-41c3-bfc1-6b8b0a27fee9.png)
 
-### Backend API
-| Model         | API                                   | GET                                                     | POST                                                      | PUT                                                     | DELETE                                                    | 
-| ------------- | ------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- |
-| User          | /api/user/                            | Get user information list                               | X                                                         | X                                                       | X                                                         |                     |
-|               | /api/user/signup/                     | X                                                       | Create new user                                           | X                                                       | X                                                         |                     |
-|               | /api/user/signin/                     | X                                                       | Log in                                                    | X                                                       | X                                                         |                     |
-|               | /api/user/signout/                    | Log out                                                 | X                                                         | X                                                       | X                                                         |                     |
-|               | /api/user/:user_id/                   | Get user information                                    | X                                                         | Edit user information                                   | Delete user's account                                     |                     |
-| UserNutrition | /api/nutrition/:user_id/              | Get user's nutrition information of the day             | X                                                         | Update(edit) user's nutrition information of the day    | X                                                         |                     |
-| Record        | /api/record/                          | Get all record                                          | Create new record                                         | X                                                       | X                                                         |                     |
-|               | /api/record/:record_id/               | Get record of :record_id                                | X                                                         | X                                                       | X                                                         |                     |
-|               | /api/record/user/:user_id/            | Get all records of user :user_id                        | X                                                         | X                                                       | X                                                         |                     |
-|               | /api/record/:record_id/review/        | Get review of the user :user_id with record :record_id  | Create review of the user :user_id with record :record_id | Edit review of the user :user_id with record :record_id | Delete review of the user :user_id with record :record_id |                     |
-|               | /api/record/user/:user_id/today/      | Get today's records of user with user_id                | X                                                         | X                                                       | X                                                         |                     |
-|               | /api/record/user/:user_id/last_week/  | Get last week's records of user with :user_id           | X                                                         | X                                                       | X                                                         |                     |
-|               | /api/record/user/:user_id/last_month/ | Get today's records of user with :user_id               | X                                                         | X                                                       | X                                                         |                     |
-| Recipe        | /api/recipe/:menu_name/               | Get recipe for the menu with :menu_name/                | X                                                         | X                                                       | X                                                         |                     |
-| Menu          | /api/menu/                            | Get all menus                                           | X                                                         | X                                                       | X                                                         |                     |
-|               | /api/menu/:menu_name/                 | Get menu corresponding with string parameter :menu_name | X                                                         | X                                                       | X                                                         |                     |
+[Backend API](Design%20&%20Planning%20%5B1%201%5D%202cd5e1ef78e84934b3cf0263fff731b2/Backend%20API%204d4344a599864b77a5451a097738ba7c.csv)
+
+- We follow RESTful API
 
 ## Frontend Description
 
 ### **Page**
+
 *[Authorization related]*
 
 ### Sign up **(/signup)**
@@ -178,113 +184,26 @@
 
 *[Meal Nutrition and Recipe Related]*
 
-### **Nutritional Info and Recipe (/recommendation/:id)**
+### **Nutritional Info and Recipe (/recommendation/:menu_name)**
 
-- Show nutritional information and recipe for the meal with `:id`
+- Show nutritional information and recipe for the meal with `:menu_name`
 - If the user clicks `meal-recommendation-button`, it will be redirected to Meal Recommendation page (`/recommendation`)
-### States of Reducer
-| Reducer         | State            | Description                                           |
-| --------------- | ---------------- | ----------------------------------------------------- |
-| User            | user             | contains user information                             |
-|                 | currentUser      | selected user information                             |
-| UserNutrition   | userNutrition    | contains user's nutriture of the day                  |
-| Records         | userRecords      | contains all records of the user                      |
-|                 | selectedRecord   | selected record object                                |
-|                 | selectedReview   | selected review from the record                       |
-| Menu            | selectedMenu     | menu object which is selected                         |
-|                 | allMenus         | all menus informtaion                                 |
-|                 | recommendedMenus | recommended menus information                         |
-| Recipe          | selectedRecipe   | selected menu's recipe                                |
-| MachineLearning | detectedMenu     | menu object which is detected by machine learning API |
 
-### Actions of Reducer
-| Reducer         | Action                                                                     | Function                                                                |
-| --------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| User            | login({username, password})                                                | change the User.currentUser to the selected user                        |
-|                 | signup({username, password})                                               | create a user with given information                                    |
-|                 | deleteUser(userID)                                                         | delete the user account                                                 |
-|                 | logout()                                                                   | change the User.currentUser to null                                     |
-|                 | getUserProfile(userID)                                                     | get the user's setting info                                             |
-|                 | editUserSetting({userID, sex, age, height, weight, preferences[]})         | update the user's setting along with input                              |
-| UserNutrition   | updateNutrition({userID, calories, carbs, protein, fat})                   | update nutriture of the user with the given nutrition info              |
-|                 | getNutrition(userID)                                                       | get nutriture of the user with userID                                   |
-| Record          | createRecord({userID, menuID, date, image, calories, carbs, protein, fat}) | make new Record object                                                  |
-|                 | getRecord(recordID)                                                        | get a single Record object based on the given record id                 |
-|                 | getRecords(userID)                                                         | get all Records based on the given username                             |
-|                 | createReview({userID, recordID, reviewText})                               | make a new Review object                                                |
-|                 | editReview({userID, recordID, editText})                                   | edit the Review with                                                    |
-|                 | deleteReview({userID, recordID})                                           | delete the Review of the user with recordID                             |
-|                 | getReview({userID, recordID)                                               | get the Review of recordID made by user with userID                     |
-| Menu            | getSelectedMenu(menuName)                                                  | get the menu object with menuID                                         |
-|                 | getRecommendedMenus({userID, when, previousMeals[]})                       | get 5 recommended menus according to the meal time and user's nutriture |
-| Recipe          | getRecipe(menuName)                                                        | get recipe with the menu name                                           |
-| MachineLearning | detectMenu({menuImage})                                                    | detect the name of the menu with its image                              |
+[States of Reducer](Design%20&%20Planning%20%5B1%201%5D%202cd5e1ef78e84934b3cf0263fff731b2/States%20of%20Reducer%20244622b36b594c968c255b9ce5a06a99.csv)
 
-## Backend
+[Actions of Reducer](Design%20&%20Planning%20%5B1%201%5D%202cd5e1ef78e84934b3cf0263fff731b2/Actions%20of%20Reducer%202dea799c02ed4d7ebe501240ad595e4e.csv)
 
-### Axios Design
-
-| View                           | View to Model ( -> )             | Model to View ( <- ) | Model         |                                      
-| ------------------------------ | -------------------------------- | -------------------- | ------------- |
-| Header                         | /api/user/:id/                   | User object          | User          |                                          
-| LogIn Button                   | /api/user/signin/                | User object          | User          |
-| Sign up                        | /api/user/signup/                | User Object          | User          |                                          
-|                                | /api/user/:user_id/              | User Object          | User          |
-|                                | /api/user/signup/                | User Object          | User          |                                          
-| Menu Recommendation Page       | /api/record/user/:user_id/today/ | Record object        | Record        |                                          
-| Past Meal Record Page          | /api/records/user/:user_id/      | Record objects       | Record        |                                          
-| Previous Meal                  | /api/records/:record_id/         | Record object        | Record        |                                          
-| Nutrition Analysis             | /api/record/user/:user_id/       | Record Objects       | Record        |
-| Confirm Detection Page         | /api/record/                     | Record Object        | Record        |                                          
-| Confirm Detection Page         | /api/record/:record_id/review/   | Review of the Record | Record        |                                          
-| Previous Meal Page             | /api/record/:record_id/review/   | Review of the Record | Record        |                                          
-| Main Page                      | /api/record/user/:user_id/       | Record Object        | Record        |                                          
-| Setting                        | /api/menu/:name/                 | Menu Object          | Menu          |
-| Menu Recommendation Page       | /api/menu/:menu_name/            | Menu Object          | Menu          |                                          
-| Nutrition Info and Recipe Page | /api/menu/:menu_name/            | Menu Object          | Menu          |                                          
-| Menu Recommendation Page       | /api/menu/                       | (all) Menu Object    | Menu          |                                          
-|                                | /api/menu/                       | Menu Object          | Menu          |                                          
-|                                | /api/nutrition/:user_id/         | Nutriture Object     | UserNutrition |                                          
-| Confirm Detection Page         | /api/nutrition/:user_id/         |                      | UserNutrition |                                          
-| Nutrition Info and Recipe page | /api/recipe/:menu_name/          | Recipe Object        | Recipe        |                                          
+[Axios Design](Design%20&%20Planning%20%5B1%201%5D%202cd5e1ef78e84934b3cf0263fff731b2/Axios%20Design%20a406cc7f9aa14b2cbb224833e66be02a.csv)
 
 # Implementation Plan
 
-### Feature Task Implementation Plan
-| Page                        | Feature                                                              | Task                                                                                  | Sprint | Person in chage |
-| --------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------ | --------------- |
-| Login                       | Login                                                                | implement login feature                                                               | 3      | 남기              |
-|                             |                                                                      | implement redirection                                                                 | 2      | 남기              |
-| Previous Meal               | Record Detail                                                        | get nutritional informations                                                          | 4      | 남기              |
-|                             |                                                                      | implement redirection                                                                 | 3      | 남기              |
-|                             |                                                                      | show the image and date of the RecordDetail object                                    | 3      | 남기              |
-| Past Meal Record            | Records                                                              | show record objects                                                                   | 3      | 남기              |
-|                             |                                                                      | show single record                                                                    | 3      | 남기              |
-| Menu Recommendation         | <Meal/>                                                              | show one single meal                                                                  | 3      | 영서              |
-|                             | <MealList/>                                                          | show meal list, get menu recommendation according to the user's nutriture             | 3      | 영서              |
-|                             |                                                                      | update menu recommendation according to the user's nutriture                          | 3      | 영서              |
-| Nutritional Info and Recipe | <Nutrition/>                                                         | get nutritional information of the selected menu                                      | 3      | 영서              |
-|                             | <Recipe/>                                                            | get recipe of the selected menu                                                       | 4      | 영서              |
-| Sign up                     | /signup                                                              | Implement signing up                                                                  | 3      | 슬기찬             |
-| Statistics                  | Pop-up notification                                                  | show pop-up notification which advise user on nutrition-balenced diet                 | 5      | 슬기찬             |
-|                             | <StatsMonthly>                                                       | draw graph about nutrition(calorie) intake for the month                              | 4      | 슬기찬             |
-|                             | <StatsWeekly>                                                        | draw graph about nutrition(calorie) intake for last week                              | 4      | 슬기찬             |
-|                             | <StatsDaily>                                                         | draw graph about nutrition/calorie intake for the day                                 | 3      | 슬기찬             |
-| Setting                     | <div: current setting info>                                          | represent the current setting info of the user                                        | 3      | 슬기찬             |
-|                             | Editing current setting / Confirm current setting                    | Handle related input When changed or clicked(food-no-eat) /Confirm the edited setting | 3      | 슬기찬             |
-| Main                        | <MealList/>, <PastNutritionInfo/>                                    | Show recommended next meal and nutrition summary                                      | 4      | 만형              |
-|                             | Redirect to Food Record                                              | redirect to Food Record                                                               | 3      | 만형              |
-| Food Record                 | Upload & View Food Image                                             |                                                                                       | 4      | 만형              |
-|                             | Redirect to Confirm Detection                                        |                                                                                       | 3      | 만형              |
-| Confirm Detection           | Write a review for the meal                                          |                                                                                       | 4      | 영서              |
-|                             | Edit a review for the meal                                           |                                                                                       | 4      | 영서              |
-|                             | Delete a review for the meal                                         |                                                                                       | 4      | 영서              |
-|                             | Detect the name of the menu using ML API                             | connect ML API with our project                                                       | 5      | 남기, 영서          |
-|                             | Show the meal image, detected meal name, and nutritional information |                                                                                       | 4      | 만형              |
-|                             | Edit the meal name if the detection result is wrong                  |                                                                                       | 4      | 만형              |
+---
+
+[Feature task implementation plan](Design%20&%20Planning%20%5B1%201%5D%202cd5e1ef78e84934b3cf0263fff731b2/Feature%20task%20implementation%20plan%2025a90819e35a49da83fb273011d35828.csv)
 
 # Testing Plan
 
+---
 
 Every components, classes, and functions would be tested using the following frameworks. Unit Testing and Functional Testing will also be conducted. 
 
@@ -299,14 +218,10 @@ For Integration testing, we will use the following framework.
 
 # Reference
 
+---
 
 - proper amount of calorie intake per day based on age/sex/height/weight : [https://u-health.dobong.go.kr/hcal/metabolism.asp](https://u-health.dobong.go.kr/hcal/metabolism.asp)
 - tools drawing graph using React
-    
-    a. [https://www.chartjs.org/](https://www.chartjs.org/)
-    
-    b. [https://plotly.com/javascript](https://plotly.com/javascript/react/)
-    
-    c. what we saw in the hw2
-    
+    - a. [https://www.chartjs.org/](https://www.chartjs.org/)
+    - b. [https://plotly.com/javascript](https://plotly.com/javascript/react/)
 - method that checks if the DB have certain item(record) requested : [https://docs.djangoproject.com/en/3.2/ref/models/querysets/#when-querysets-are-evaluated](https://docs.djangoproject.com/en/3.2/ref/models/querysets/#when-querysets-are-evaluated)
