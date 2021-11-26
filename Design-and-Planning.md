@@ -7,9 +7,13 @@
 - Rev. 1.0 2021-10-30 - Initial version
 - Rev. 1.1 2021-11-13 - Revised at the Sprint #3
     - Add more intuitive explanation about System Architecture
-    - Reflect revised DataBase design
+    - Reflect revised DataBase design(ER Diagram)
     - Reflect revised Backend API
     - Reflect revised Component, Page diagram
+- Rev. 1.2 2021-11-27 - Revised at the Sprint #4
+    - Reflect revised DataBase design(ER Diagram)
+    - Reflect revised Backend API
+
 
 
 # System Architecture
