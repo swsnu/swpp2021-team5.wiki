@@ -17,6 +17,7 @@
     - Reflect revised DataBase design(ER Diagram)
     - Add recommend backend API
     - Add ML API
+    - Remove recipe DB model
 
 
 # System Architecture
@@ -271,6 +272,8 @@
 |Confirm Detection Page  |/api/record/:record_id/review/       |Review of the Record                                   |Record       |
 |Previous Meal Page      |/api/record/:record_id/review/       |Review of the Record                                   |Record       |
 |Main Page               |/api/record/user/:user_id/           |Record Object                                          |Record       |
+|"                       |/api/recommend/:date/                |Menu Objects                                           |Menu       |
+|"                       |/api/recommend/:date/count/          |Integer                                                |User       |
 |Setting                 |/api/menu/:menu_name/                |Menu Object                                            |Menu         |
 |Menu Recommendation Page|/api/menu/:menu_name/                |Menu Object                                            |Menu         |
 |Nutrition Info and Recipe Page|/api/menu/:menu_name/                |Menu Object                                            |Menu         |
