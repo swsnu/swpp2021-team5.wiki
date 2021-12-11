@@ -215,18 +215,20 @@
 ### States of Reducer
 |Reducer                 |State                                |Description                                            |
 |------------------------|-------------------------------------|-------------------------------------------------------|
-|User                    |user                                 |contains user information                              |
-|"                       |currentUser                          |selected user information                              |
-|UserNutrition           |userNutrition                        |contains user's nutriture of the day                   |
-|""                      |userRecords                          |contains all records of the user                       |
+|User                    |currentUser                          |selected user information                              |
+|"                       |userNutritions                       |all user's nutrition information                       |
+|"                       |userNutrition                        |contains user's current nutriture                      |
+|"                       |userRecords                          |contains all records of the user                       |
 |"                       |selectedRecord                       |selected record object                                 |
 |"                       |selectedReview                       |selected review from the record                        |
 |Menu                    |selectedMenu                         |menu object which is selected                          |
 |"                       |allMenus                             |all menus informtaion                                  |
 |"                       |recommendedMenus                     |recommended menus information                          |
-|Recipe                  |selectedRecipe                       |selected menu's recipe                                 |
+|"                       |count                                |current count of meals(not snacks) for the day         |
 |MachineLearning         |detectedMenu                         |menu object which is detected by machine learning API  |
-
+|Record                  |userRecords                          |record objects of all of the users                     |
+|"                       |selectedRecord                       |selected record object                                 |
+|"                       |selectedReview                       |selected review object                                 |
 
 ### Actions of Reducer
 |Reducer                 |Action                               |Function                                               |
@@ -248,7 +250,8 @@
 |"                       |getReview({userID, recordID)         |get the Review of recordID made by user with userID    |
 |Menu                    |getSelectedMenu(menuName)            |get the menu object with menuID                        |
 |"                       |getRecommendedMenus({userID, when, previousMeals[]})|get 5 recommended menus according to the meal time and user's nutriture|
-|Recipe                  |getRecipe(menuName)                  |get recipe with the menu name                          |
+|"                       |getCountAll({date})|get the current number of meals the user had for the date|
+|"                       |changeRecommenation({date, idx})|change the main recommendation for the date with index|
 |MachineLearning         |detectMenu({menuImage})              |detect the name of the menu with its image             |
 
 
@@ -275,7 +278,6 @@
 |"                       |/api/menu/recommend/                 |Menu Object                                            |Menu         |
 |"                       |/api/nutrition/:user_id/             |Nutriture Object                                       |UserNutrition|
 |Confirm Detection Page  |/api/nutrition/:user_id/             |                                                       |UserNutrition|
-|Nutrition Info and Recipe page|/api/recipe/:menu_name/              |Recipe Object                                          |Recipe       |
 
 
 # Implementation Plan
