@@ -75,7 +75,7 @@
 
 ### Model ER-Diagram
 
-![Backend ER Diagram drawio](https://user-images.githubusercontent.com/62380397/143592424-e6574640-fd68-4dd7-ad85-2b1281586000.png)
+![Backend ER Diagram drawio](https://user-images.githubusercontent.com/62380397/145669558-5e1f60eb-8fc5-4c31-baa1-4eb2d8c51442.png)
 
 ## Backend API
 |Model                   |API                                  |GET                                                    |POST                                                     |PUT                                                    |DELETE                                                   |JSON Body                                                                                                                                                                                                                                       |
