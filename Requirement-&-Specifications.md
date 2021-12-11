@@ -13,6 +13,9 @@ Team 5: 김남기, 방슬기찬, 한만형, 홍영서
   * 'Review' and 'Like' feature are added
   * Competitive Landscape section are revised to be seen more intuitively
   * Details in User story are revised in the process of Design & Planning
+- Rev. 1.2 2021-12-11 - Revised at the Sprint #5
+  * Should stay at the login page without notification when username & password are wrong
+  * There will be no alert for nutrition that the user lacks at statistics page
   
 
 ---
@@ -86,7 +89,7 @@ Heali AI :
 
 - Given the user filled up username and password input
 - When the user hit log-in button
-- Then the service should accept and redirect the user to 'Main Page' or should see 'wrong username&password notification'
+- Then the service should accept and redirect the user to 'Main Page' or should not be logged in when the information is wrong.
 
 ### 2. Sign up
 
@@ -103,8 +106,9 @@ Heali AI :
 ### Acceptance Test
 
 1. Given customer filled up his/her new username&password
-2. When the customer hit 'confirm-sign up' button
-3. Then the customer should be able to see that he/she has been signed up
+2. When the customer fills up his/her information(including sex, weight, height)
+3. When the customer hits 'confirm-sign up' button
+4. Then the customer should be able to see that he/she has been signed up
 
 ### 3. Settings
 
@@ -117,7 +121,7 @@ Heali AI :
 ### Acceptance Test
 
 1. Given user has signed up
-2. When the user fills out "age", "gender", "height" and "weight"
+2. When the user fills out "age", "sex", "height", "weight" and "preference"
 3. Then the user can see the default target calories per day, and can change it with his or her own preference
 4. Then the user can set menus so that the user will not be recommended with those menus  specified (read Settings in User Story for more detail)
 
@@ -135,7 +139,7 @@ Heali AI :
 
 1. Given the user select a photo he/she want to upload
 2. When the user hit 'upload' button
-3. Then the service should get the photo into the server
+3. Then the service should detect the food he/she ate
 
 ### 4. Manual input
 
@@ -154,7 +158,7 @@ Heali AI :
 ### 5. Check menu information
 
 **As a** User,
-**I can** request to the service for result of the detecting,
+**I can** see from the service for result of detection,
 **So that** I can check if the result is consistent with the actual diet.
 
 ### Acceptance Test
@@ -282,7 +286,7 @@ Heali AI :
 
 **As** a user on diet
 
-**I can** see how much calories/nutrient I took today
+**I can** see how much calories/nutrient I took today and in the past(for all weeks and months)
 
 **So that** I can see today's progress
 
@@ -298,7 +302,6 @@ Heali AI :
 ### Acceptance test
 
 1. When the user enters to the "statistics" page, the page shows the calorie goal and nutrients I took today.
-2. When the user has no previous record, the page shows a message "there is no previous records".
 
 ### 15. Show weekly / monthly statistics
 
@@ -319,7 +322,6 @@ Heali AI :
 ### Acceptance test
 
 1. When the user enters to the "statistics" page, and then presses the "see graph" button. The page contains a button that can switch the period to "daily", "weekly" or "monthly". The page shows the graph that contains calorie the user consumed, and average information of each ingredients.
-2. When the user has no previous record, the page shows a message "there is no previous records".
 
 ### 16. Notify progress
 
@@ -332,16 +334,11 @@ Heali AI :
 ### Scenario
 
 1. The user enters to the "statistics" page.
-2. The page shows a pop-up of message "Keep on track!" or "Attention on: {nutrient}".
 
-### Exception
-
-1. The user has no previous record.
 
 ### Acceptance test
 
-1. When the user enters to the "statistics" page, the page shows a pop-up that contains a message "Keep on track!" if the user is taking appropriate amount of nutrients, else "Attention on: {nutrient}" if some nutrient is low of high based on the diet.
-2. When the user has no previous record, the page does not send a message.
+1. The user enters to the "statistics" page.
 
 ### 17. See progress
 
@@ -381,23 +378,22 @@ Heali AI :
 
 ### Scenario
 
-1. The user enters to the "settings" page. Then change the "age",  "gender", "height" and "weight" value.
+1. The user enters to the "settings" page. Then change the "age",  "sex", "height" and "weight" value.
 2. Then modify the "calories per day" value, if the user want to change the default value calculated based on the user's information.
-3. If the user has some menu that the user cannot take, enter them to "exceptions".
+3. If the user has some menu that the user cannot take, enter them to "preference".
 
 ### Exception
 
-1. The "age" or "gender" or "calories per day" or entered values of "exceptions" are not appropriate
+1. The "age" or "sex" or "calories per day" or entered values of "preference" are not appropriate
     1. Age: 5 or below
     2. Calories per day: 0 or below
-2. Database does not have the menu name which the user want to set as "expceptions"
 
 ### Acceptance test
 
-1. When user enters to the "settings" page, the page will show the user's informations, containing the default or saved "age", "gender" and "exceptions" list.
+1. When user enters to the "settings" page, the page will show the user's informations, containing the default or saved "age", "sex" and "preference" list.
 2. When the user changes the "age" or "gender" or "calories per day" value, check if the value is appropriate. If not, the "save" button will be unavailable.
-3. If the user entered some value in the "exceptions" input, then add it to "exceptions" list when the entered value is in the database, otherwise the entered value will not be regarded as valid input.
-4. When the user presses the "save" button, the change and values along with the change will be saved, then the recommendation of the "recommendation" page will be re-calculated based on this new setting.
+3. If the user entered some value in the "preference" input, then add it to "preference" list when the entered value is in the database, otherwise the entered value will not be regarded as valid input.
+4. When the user presses the "save" button, the change and values along with the change will be saved, then the recommendation of the "recommendation" page will be re-calculated based on this new setting starting from the day after.
 
 # **User Interface**
 
