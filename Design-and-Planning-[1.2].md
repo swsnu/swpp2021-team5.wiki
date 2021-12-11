@@ -13,7 +13,8 @@
 - Rev. 1.2 2021-11-27 - Revised at the Sprint #4
     - Reflect revised DataBase design(ER Diagram)
     - Reflect revised Backend API
-
+- Rev. 1.3 2021-12-11 - Revised at the Sprint #5
+    - Reflect revised DataBase design(ER Diagram)
 
 
 # System Architecture
